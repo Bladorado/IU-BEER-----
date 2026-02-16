@@ -1,7 +1,7 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 
@@ -10,12 +10,15 @@ body {
   color: #ffffff;
   margin: 0;
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .hmi {
   max-width: 1200px;
-  margin: auto;
-  border: 2px solid #444;
+  border: 2px solid #2c1b1b;
+  margin-top: 100px;
 }
 
 .top-bar {
@@ -137,7 +140,7 @@ body {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.85);
+  background: rgba(0, 0, 0, 0.85);
   justify-content: center;
   align-items: center;
 }
@@ -184,4 +187,3 @@ body {
   background: linear-gradient(to top, #00bfff, #00ffea);
   transition: height 0.5s ease;
 }
-
