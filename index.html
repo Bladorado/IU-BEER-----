@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IU</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="hmi">
+
+    <header class="top-bar">
+      <h1>PLANTA CERVECERA – CONTROL DE PROCESO</h1>
+      <div class="status">
+        <span class="time" id="clock"></span>
+        <span class="ok">🟢 OK</span>
+      </div>
+    </header>
+
+    <section class="process-info">
+      <p><strong>ETAPA ACTUAL:</strong> FERMENTACIÓN</p>
+      <p><strong>LOTE:</strong> #2026-014</p>
+    </section>
+
+    <section class="metrics">
+      <div class="metric">
+        <h2>Temperatura</h2>
+        <p class="value" id="tempValue">20.3 °C</p>
+        <p class="state ok">NORMAL</p>
+      </div>
+
+      <div class="metric">
+        <h2>Presión</h2>
+        <p class="value">1.4 bar</p>
+        <p class="state ok">NORMAL</p>
+      </div>
+
+      <div class="metric">
+        <h2>Nivel Tanque</h2>
+        <p class="value">68 %</p>
+        <p class="state ok">NORMAL</p>
+      </div>
+
+      <div class="metric">
+        <h2>Tiempo</h2>
+        <p class="value">36 h</p>
+        <p class="state ok">OK</p>
+      </div>
+    </section>
+
+    <section class="system-status">
+      <h3>Estado del Sistema</h3>
+      <ul>
+        <li>✔ Enfriamiento activo</li>
+        <li>✔ Sensor temperatura OK</li>
+        <li>✔ Válvulas operativas</li>
+      </ul>
+    </section>
+
+    <section class="actions">
+      <button class="btn">START PROCESO</button>
+      <button class="btn warning">PAUSAR</button>
+      <button class="btn">ENFRIAR</button>
+      <button class="btn">LIMPIEZA CIP</button>
+      <button class="btn">REGISTRAR EVENTO</button>
+    </section>
+
+    <section class="alerts">
+      <h3>⚠ ALERTAS</h3>
+      <p>Ninguna</p>
+    </section>
+
+    <footer class="emergency">
+      <button class="btn emergency-btn">STOP / EMERGENCIA</button>
+    </footer>
+
+  </div>
+
+  <!-- MODAL CONFIRMACION -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <h2>Confirmar Acción</h2>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button id="confirmYes" class="btn">CONFIRMAR</button>
+        <button id="confirmNo" class="btn warning">CANCELAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL ENFRIAMIENTO -->
+  <div id="coolingPanel" class="cooling-panel">
+    <h3>Control de Enfriamiento</h3>
+    <div class="thermometer">
+      <div id="thermoFill" class="thermo-fill"></div>
+    </div>
+    <p>Temperatura actual: <span id="targetTemp">20°C</span></p>
+  </div>
+  
+  <!-- PANEL SELECCION TEMPERATURA -->
+  <div id="selectorTempPanel" class="cooling-panel" style="display:none;">
+    <h3>Seleccionar temperatura objetivo</h3>
+
+    <div class="thermometer">
+      <div id="selectorThermo" class="thermo-fill"></div>
+    </div>
+
+    <p>Objetivo: <span id="selectorTempText">4°C</span></p>
+
+    <input type="range" id="tempSlider" min="0" max="25" value="4">
+
+    <br><br>
+
+    <button class="btn" onclick="confirmarTemp()">CONFIRMAR TEMPERATURA</button>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
